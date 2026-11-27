@@ -17,7 +17,15 @@ Proton Pass に保存されたパスキーを、macOS 標準のパスキー UI�
 | `project.yml` | XcodeGen のプロジェクト定義 |
 | `tools/gen_fixture.py` | テスト用フィクスチャの生成（テスト専用の鍵を使用） |
 
-## 必要なもの
+## インストール（配布版）
+
+1. [Releases](https://github.com/tererun/proton-passkeys-mac/releases) から `ProtonPasskeys-<version>.zip` をダウンロードして展開し、`ProtonPasskeys.app` を `/Applications` に移します（Developer ID で署名し、公証済みです）
+2. `pass-cli` を入れて、`pass-cli login` でログインしておきます（Proton Pass の有料プランが必要です）
+3. アプリを起動し、下の「有効化」の手順に進みます
+
+配布版を使うだけなら、Xcode と Apple Developer Program は不要です。対応は macOS 14 以降で、確認コードは macOS 15 以降です。
+
+## ソースからビルドする場合に必要なもの
 
 - macOS 14 以降、Xcode 16 以降
 - Apple Developer Program（有料）。AutoFill Credential Provider の entitlement と Keychain Sharing に必要です
@@ -85,6 +93,14 @@ cd Core && swift run ppk-check
 
 ```bash
 python3 tools/gen_fixture.py
+```
+
+## リリース（メンテナ向け）
+
+`Config/Shared.xcconfig` の `MARKETING_VERSION` を上げてから実行します。Xcode にサインインしたアカウントで Developer ID 署名と公証を行い、`build/release/` に zip を作ります。`--publish` を付けると、GitHub Release も作成します。
+
+```bash
+tools/release.sh --publish
 ```
 
 ## セキュリティ
