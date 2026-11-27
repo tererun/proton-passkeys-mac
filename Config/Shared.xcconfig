@@ -1,0 +1,16 @@
+// ===== 環境固有の設定はここに集約 =====
+// Team ID は Apple Developer の Membership ページで確認して差し替える。
+PP_TEAM_ID = 6LA8QU8QLD
+PP_BUNDLE_ID = run.tere.app.ProtonPasskeys
+PP_EXTENSION_BUNDLE_ID = $(PP_BUNDLE_ID).CredentialProvider
+// 親アプリと拡張で共有する Keychain access group（両方の entitlements と Info.plist から参照）
+PP_KEYCHAIN_GROUP = $(PP_TEAM_ID).$(PP_BUNDLE_ID).shared
+
+// ===== 共通ビルド設定 =====
+DEVELOPMENT_TEAM = $(PP_TEAM_ID)
+CODE_SIGN_STYLE = Automatic
+MACOSX_DEPLOYMENT_TARGET = 14.0
+SWIFT_VERSION = 6.0
+ENABLE_HARDENED_RUNTIME = YES
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1

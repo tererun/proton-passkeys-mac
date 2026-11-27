@@ -1,0 +1,9 @@
+{
+ "vaults": [
+  {
+   "name": "Personal",
+   "vault_id": "VAULT_TEST",
+   "share_id": "SHARE_TEST"
+  }
+ ]
+}

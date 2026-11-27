@@ -1,0 +1,58 @@
+# XcodeGen 定義。`brew install xcodegen && xcodegen generate` で ProtonPasskeys.xcodeproj を生成する。
+name: ProtonPasskeys
+options:
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config/Shared.xcconfig
+  Release: Config/Shared.xcconfig
+packages:
+  ProtonPasskeysCore:
+    path: Core
+targets:
+  ProtonPasskeys:
+    type: application
+    platform: macOS
+    sources:
+      - path: App/ProtonPasskeys
+        excludes: ["Info.plist", "*.entitlements"]
+    dependencies:
+      - package: ProtonPasskeysCore
+        product: ProtonPasskeysCore
+      - target: CredentialProvider
+        embed: true
+        codeSign: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(PP_BUNDLE_ID)
+        PRODUCT_NAME: ProtonPasskeys
+        INFOPLIST_FILE: App/ProtonPasskeys/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/ProtonPasskeys/ProtonPasskeys.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+  CredentialProvider:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Extension/CredentialProvider
+        excludes: ["Info.plist", "*.entitlements"]
+    dependencies:
+      - package: ProtonPasskeysCore
+        product: ProtonPasskeysCore
+      - sdk: AuthenticationServices.framework
+      - sdk: LocalAuthentication.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(PP_EXTENSION_BUNDLE_ID)
+        PRODUCT_NAME: CredentialProvider
+        INFOPLIST_FILE: Extension/CredentialProvider/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Extension/CredentialProvider/CredentialProvider.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+schemes:
+  ProtonPasskeys:
+    build:
+      targets:
+        ProtonPasskeys: all
+    run:
+      config: Debug
